@@ -5,6 +5,13 @@ verified against written requirements, an independent reference model and static
 
 ![Closed-loop response](docs/response.png)
 
+## Why I built this
+I wanted to understand how engine control software keeps a diesel engine idling smoothly when a load like the
+A/C compressor or an alternator suddenly kicks in, and how teams prove that control code is correct before it
+ships. So I wrote the controller in C the way embedded code is written (fixed time step, actuator limits,
+no surprises at saturation) and verified it the way product software is verified: written requirements,
+tests traced to each requirement, an independent model to compare against, and static analysis on every build.
+
 ## What it does
 - **Controller (`src/pid.c`)**: discrete PID at 100 Hz with output clamping (0–100% throttle), bumpless start,
   derivative on measurement, and anti-windup (conditional integration).
