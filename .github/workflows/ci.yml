@@ -1,0 +1,16 @@
+name: build-and-verify
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build with warnings as errors
+        run: make all
+      - name: Static analysis (gcc -fanalyzer)
+        run: make analyze
+      - name: Requirements tests + back-to-back test against the model
+        run: make test
