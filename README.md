@@ -1,4 +1,6 @@
-# Engine Idle-Speed PID Controller in C (with model-based verification)
+# PID Speed Controller in C with Model-Based Verification
+
+*Example application: holding an engine at idle speed under changing load.*
 
 A small embedded-style controller project: a discrete PID controller in C99 that holds engine idle speed,
 verified against written requirements, an independent reference model and static analysis.
